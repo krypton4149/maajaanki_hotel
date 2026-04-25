@@ -1,26 +1,283 @@
 @import "tailwindcss";
 
+/*
+  Design system: “Majestic Sanctuary” tokens
+  — Primary #C5A059, Secondary #8DA399, Tertiary #F9F6F0, Neutral #2D2926
+  — Headline: Noto Serif · Body & label: Plus Jakarta Sans
+*/
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f9f6f0;
+  --foreground: #2d2926;
+  --ds-btn-primary: #826a3a;
+  --ds-btn-primary-hover: #6f5a32;
+  --ds-btn-secondary-bg: #ebe8e2;
+  --ds-btn-secondary-text: #44403c;
+  --ds-btn-secondary-hover: #e0dcd4;
+  --ds-icon-default: #826a3a;
+  --ds-icon-muted: #57534e;
 }
 
 @theme inline {
+  /* Surfaces */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Primary (gold) */
+  --color-primary-50: #fdfaf3;
+  --color-primary-100: #f5ecd4;
+  --color-primary-200: #ead9ab;
+  --color-primary-300: #dec178;
+  --color-primary-400: #d4b05f;
+  --color-primary-500: #c5a059;
+  --color-primary-600: #a98647;
+  --color-primary-700: #8c6e3c;
+  --color-primary-800: #735a33;
+  --color-primary-900: #5c482a;
+  --color-primary-950: #362a17;
+
+  /* Secondary (sage) */
+  --color-secondary-50: #f4f8f6;
+  --color-secondary-100: #e3ebe6;
+  --color-secondary-200: #c9d8d0;
+  --color-secondary-300: #a3bcaf;
+  --color-secondary-400: #8da399;
+  --color-secondary-500: #6d8a7c;
+  --color-secondary-600: #577064;
+  --color-secondary-700: #475a52;
+  --color-secondary-800: #3c4b45;
+  --color-secondary-900: #34403b;
+  --color-secondary-950: #1c2320;
+
+  /* Tertiary (cream + warm neutrals for UI) */
+  --color-tertiary-50: #ffffff;
+  --color-tertiary-100: #f9f6f0;
+  --color-tertiary-200: #f0ebe3;
+  --color-tertiary-300: #e4ddd2;
+  --color-tertiary-400: #cec4b5;
+  --color-tertiary-500: #b5a896;
+  --color-tertiary-600: #978a7a;
+  --color-tertiary-700: #7a7064;
+  --color-tertiary-800: #645c54;
+  --color-tertiary-900: #524c46;
+  --color-tertiary-950: #2b2825;
+
+  /* Neutral (charcoal scale) */
+  --color-neutral-50: #fafaf9;
+  --color-neutral-100: #f5f5f4;
+  --color-neutral-200: #e7e5e4;
+  --color-neutral-300: #d6d3d1;
+  --color-neutral-400: #a8a29e;
+  --color-neutral-500: #78716c;
+  --color-neutral-600: #57534e;
+  --color-neutral-700: #44403c;
+  --color-neutral-800: #332f2c;
+  --color-neutral-900: #2d2926;
+  --color-neutral-950: #1a1816;
+
+  /* Semantic shortcuts */
+  --color-primary: var(--color-primary-500);
+  --color-secondary: var(--color-secondary-400);
+  --color-tertiary: var(--color-tertiary-100);
+  --color-neutral: var(--color-neutral-900);
+
+  /* Buttons (from system: primary / secondary / inverted / outline) */
+  --color-button-primary: #826a3a;
+  --color-button-primary-hover: #6f5a32;
+  --color-button-secondary-bg: var(--color-tertiary-200);
+  --color-button-secondary-text: var(--color-neutral-800);
+  --color-button-inverted-bg: var(--color-neutral-900);
+  --color-button-inverted-hover: var(--color-neutral-800);
+  --color-button-outline-border: var(--color-neutral-400);
+  --color-button-outline-text: var(--color-neutral-800);
+
+  /* Typography — families wired from next/font on <html> */
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-noto-serif), ui-serif, Georgia, serif;
+  --font-headline: var(--font-noto-serif), ui-serif, Georgia, serif;
+  --font-body: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-label: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+}
+
+/* —— Typography (Noto Serif headlines · Plus Jakarta body/label) —— */
+@layer utilities {
+  .ds-heading {
+    font-family: var(--font-headline);
+    font-size: clamp(1.875rem, 1.5rem + 1.5vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--color-neutral-950);
+  }
+
+  .ds-heading-primary {
+    font-family: var(--font-headline);
+    font-size: clamp(1.875rem, 1.5rem + 1.5vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--color-primary-600);
+  }
+
+  /* Compact headline for nav / logo row */
+  .ds-brand-title {
+    font-family: var(--font-headline);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: var(--color-primary-600);
+  }
+
+  @media (min-width: 640px) {
+    .ds-brand-title {
+      font-size: 1.25rem;
+    }
+  }
+
+  .ds-subheading {
+    font-family: var(--font-headline);
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: var(--color-neutral-800);
+  }
+
+  .ds-subheading-secondary {
+    font-family: var(--font-headline);
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--color-secondary-700);
+  }
+
+  .ds-body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.65;
+    font-weight: 400;
+    color: var(--color-neutral-700);
+  }
+
+  .ds-body-lg {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    font-weight: 400;
+    color: var(--color-neutral-700);
+  }
+
+  .ds-label {
+    font-family: var(--font-label);
+    font-size: 0.6875rem;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-neutral-600);
+  }
+
+  .ds-label-primary {
+    font-family: var(--font-label);
+    font-size: 0.6875rem;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-primary-700);
+  }
+
+  .ds-label-on-primary {
+    font-family: var(--font-label);
+    font-size: 0.6875rem;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-primary-100);
+  }
+
+  /* Icons: default gold accent, muted for secondary UI */
+  .ds-icon {
+    color: var(--ds-icon-default);
+  }
+
+  .ds-icon-muted {
+    color: var(--ds-icon-muted);
+  }
+
+  .ds-icon-secondary {
+    color: var(--color-secondary-600);
+  }
+}
+
+/* —— Buttons: primary · secondary · inverted · outline —— */
+@layer components {
+  .ds-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    padding: 0.625rem 1.25rem;
+    font-family: var(--font-label);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    transition:
+      color 150ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease,
+      box-shadow 150ms ease,
+      opacity 150ms ease;
+  }
+
+  .ds-btn-primary {
+    background-color: var(--color-button-primary);
+    color: #ffffff;
+  }
+
+  .ds-btn-primary:hover {
+    background-color: var(--color-button-primary-hover);
+  }
+
+  .ds-btn-secondary {
+    background-color: var(--color-button-secondary-bg);
+    color: var(--color-button-secondary-text);
+  }
+
+  .ds-btn-secondary:hover {
+    background-color: var(--color-tertiary-300);
+  }
+
+  .ds-btn-inverted {
+    background-color: var(--color-button-inverted-bg);
+    color: #ffffff;
+  }
+
+  .ds-btn-inverted:hover {
+    background-color: var(--color-button-inverted-hover);
+  }
+
+  .ds-btn-outline {
+    border: 1px solid var(--color-button-outline-border);
+    background-color: transparent;
+    color: var(--color-button-outline-text);
+  }
+
+  .ds-btn-outline:hover {
+    border-color: var(--color-neutral-500);
+    background-color: var(--color-tertiary-100);
+  }
+
+  .ds-btn-pill {
+    border-radius: 9999px;
+  }
 }
