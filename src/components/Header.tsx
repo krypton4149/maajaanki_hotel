@@ -26,7 +26,9 @@ export function Header() {
   const menuId = useId();
 
   useEffect(() => {
-    setMenuOpen(false);
+    queueMicrotask(() => {
+      setMenuOpen(false);
+    });
   }, [pathname]);
 
   useEffect(() => {

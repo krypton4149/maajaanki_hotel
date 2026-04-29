@@ -7,7 +7,7 @@ const WEDDING_CTA_BG_IMAGE = "/images/Event.png";
 
 const PHONE_DISPLAY = "099276 66666";
 const PHONE_TEL = "tel:+919927666666";
-const EMAIL = "contact@maajaanki.com";
+const EMAIL = "jaankimahal2@gmail.com";
 const ADDRESS =
   "Etah road near tiwariya Chauraha shikohabad";
 const MAPS_URL =

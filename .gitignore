@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Banquet virtual tour source is ~600MB+; GitHub max is 100MB per file.
+# Keep locally for dev, or host elsewhere and set NEXT_PUBLIC_VIRTUAL_TOUR_VIDEO_URL.
+public/images/GRYYWOOD.MP4

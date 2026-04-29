@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const PRIVACY_EMAIL = "privacy@maajaanki.com";
+const PRIVACY_EMAIL = "jaankimahal2@gmail.com";
 const PRIVACY_MAILTO = `mailto:${PRIVACY_EMAIL}?subject=${encodeURIComponent(
   "Privacy inquiry — Maa Jaanki Hotel & Marriage Home",
 )}`;

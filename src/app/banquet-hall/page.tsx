@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BanquetVirtualTourButton } from "@/components/BanquetVirtualTourButton";
 
 /** Hero — `public/images/Banquet.png` */
 const BANQUET_HERO_IMAGE = "/images/Banquet1.png";
@@ -174,12 +175,7 @@ export default function BanquetHallPage() {
           >
             View Packages
           </Link>
-          <Link
-            href="/gallery"
-            className="inline-flex items-center justify-center rounded-full border border-white/90 bg-white/10 px-10 py-3.5 font-sans text-sm font-semibold text-white shadow-sm backdrop-blur-[6px] transition-colors hover:bg-white/20 sm:min-w-[12rem] sm:text-[0.9375rem]"
-          >
-            Virtual Tour
-          </Link>
+          <BanquetVirtualTourButton className="inline-flex items-center justify-center rounded-full border border-white/90 bg-white/10 px-10 py-3.5 font-sans text-sm font-semibold text-white shadow-sm backdrop-blur-[6px] transition-colors hover:bg-white/20 sm:min-w-[12rem] sm:text-[0.9375rem]" />
         </div>
       </div>
     </section>

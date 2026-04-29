@@ -40,7 +40,7 @@ const VENUE_EXPERIENCE_IMAGES = [
 const CONTACT_ADDRESS = "Etah road near tiwariya Chauraha shikohabad";
 const CONTACT_PHONE_DISPLAY = "099276 66666";
 const CONTACT_PHONE_HREF = "tel:+919927666666";
-const CONTACT_EMAIL = "contact@maajaanki.com";
+const CONTACT_EMAIL = "jaankimahal2@gmail.com";
 const MAP_DIRECTIONS_URL = "https://maps.app.goo.gl/KGc2j3tZM2swuTeZ9";
 
 /** Works in most browsers as a simple embed without an API key */
