@@ -8,13 +8,13 @@ import { useEffect, useRef, useState } from "react";
  * - Direct MP4/WebM: `https://your-cdn.com/tour.mp4`
  * - YouTube watch/share/embed URL (parsed to an embed)
  *
- * If unset, falls back to `/images/GRYYWOOD.MP4` (local only when that file exists).
+ * If unset, falls back to the hosted banquet virtual tour on YouTube.
  */
 const CONFIGURED_SRC =
   typeof process.env.NEXT_PUBLIC_VIRTUAL_TOUR_VIDEO_URL === "string" &&
   process.env.NEXT_PUBLIC_VIRTUAL_TOUR_VIDEO_URL.trim().length > 0
     ? process.env.NEXT_PUBLIC_VIRTUAL_TOUR_VIDEO_URL.trim()
-    : "/images/GRYYWOOD.MP4";
+    : "https://youtu.be/gm38bg2clW0";
 
 /** Returns canonical YouTube embed path (no query) or null if not a YouTube URL. */
 function parseYouTubeEmbedBase(input: string): string | null {
